@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inmobiliaria La Roca - Agregar/Editar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background: #1a4d2e url('Img/fondo.png') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            background-color: #1a4d2e;
+            padding: 25px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 480px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .container::-webkit-scrollbar { width: 6px; }
+        .container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+
+        .logo-container img { height: 100px; margin-bottom: 10px; }
+        h2 { margin-bottom: 15px; font-weight: 500; font-size: 20px; }
+
+        .form-group { margin-bottom: 12px; text-align: left; }
+        label { display: block; margin-bottom: 5px; font-size: 13px; opacity: 0.9; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255,255,255,0.95);
+            box-sizing: border-box;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .row { display: flex; gap: 10px; }
+        .row .form-group { flex: 1; }
+
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.4);
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.05);
+            margin-top: 5px;
+            transition: 0.3s;
+        }
+        .upload-area:hover { background: rgba(255,255,255,0.1); }
+
+        .preview-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .preview-item {
+            width: 100%; height: 60px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+
+        .btn-guardar {
+            background-color: #fff;
+            color: #1a4d2e;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 15px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn-guardar:hover { background-color: #eee; }
+    </style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <div class="logo-container">
+        <img src="Img/Logo.png" alt="Inmobiliaria La Roca">
+    </div>
+    
+    <h2 id="titulo-pagina">Publicar Inmueble</h2>
+
+    <form id="form-inmueble">
+        <div class="form-group">
+            <input type="text" id="campo-titulo" placeholder="Título del anuncio" required>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <select id="campo-tipo" required>
+                    <option value="" disabled selected>Tipo de propiedad</option>
+                    <option value="Casa">Casa</option>
+                    <option value="Apartamento">Apartamento</option>
+                    <option value="Habitación">Habitación</option>
+                    <option value="Finca">Finca</option>
+                    <option value="Vacacional">Vacacional</option>
+                    <option value="Otro...">Otro...</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <select id="campo-oferta" required onchange="actualizarLabelPrecio()">
+                    <option value="" disabled selected>Tipo de contrato</option>
+                    <option value="Venta">Venta</option>
+                    <option value="Alquiler">Alquiler (Mes)</option>
+                    <option value="Noche">Por Noche</option>
+                    <option value="Venta/Alquiler">Venta/Alquiler</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <input type="text" id="campo-ciudad" placeholder="Ciudad / Ubicación" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="campo-precio" placeholder="Precio (COP)" oninput="formatearPrecio(this)" required>
+                <small id="label-precio" style="font-size: 10px; color: #ddd;"></small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <textarea id="campo-desc" placeholder="Descripción: # de cuartos, baños, amenidades..." rows="3"></textarea>
+        </div>
+
+        <div class="upload-area" onclick="document.getElementById('input-fotos').click()">
+            <i class="fa-solid fa-images"></i>
+            <p style="margin:5px 0; font-size:13px;">Añadir fotos (Max 4 sugerido)</p>
+            <input type="file" id="input-fotos" multiple accept="image/*" style="display:none">
+        </div>
+        
+        <div id="preview-grid" class="preview-container"></div>
+
+        <button type="submit" class="btn-guardar">GUARDAR PROPIEDAD</button>
+        <a href="inmuebles.html" style="color:white; display:block; margin-top:15px; font-size:12px; text-decoration:none; opacity:0.7;">Volver al listado</a>
+    </form>
+</div>
+
+<script>
+    const usuario = JSON.parse(localStorage.getItem("usuario"));
+
+    if (!usuario || usuario.tipoUsuario.toUpperCase() === "CLIENTE") {
+        alert("Acceso denegado.");
+        window.location.href = "inmuebles.html";
+    }
+
+    let fotosBase64 = [];
+    let esEdicion = false;
+    let idEdicion = null;
+
+    window.onload = async () => {
+        idEdicion = localStorage.getItem("inmuebleAEditarId");
+
+        if (idEdicion) {
+            esEdicion = true;
+            document.getElementById('titulo-pagina').innerText = "Editar Inmueble";
+
+            try {
+                const respuesta = await fetch(`http://localhost:8080/api/publicaciones/${idEdicion}`);
+                if (!respuesta.ok) throw new Error("No se pudo cargar");
+                
+                const pub = await respuesta.json();
+                
+                // Mapeo corregido según tu estructura real de datos
+                document.getElementById('campo-titulo').value = pub.propiedad.titulo || "";
+                document.getElementById('campo-tipo').value = pub.propiedad.tipo || "";
+                document.getElementById('campo-oferta').value = pub.tipoPublicacion || "";
+                document.getElementById('campo-ciudad').value = pub.propiedad.ciudad || "";
+                document.getElementById('campo-desc').value = pub.descripcion || ""; // Aquí cargamos la descripción
+                
+                const inputPrecio = document.getElementById('campo-precio');
+                inputPrecio.value = pub.propiedad.precio;
+                formatearPrecio(inputPrecio);
+                actualizarLabelPrecio();
+
+                if (pub.propiedad.imagenes && pub.propiedad.imagenes.length > 0) {
+                    const previewGrid = document.getElementById('preview-grid');
+                    pub.propiedad.imagenes.forEach(imgObj => {
+                        const img = document.createElement('img');
+                        img.src = imgObj.urlImagen;
+                        img.className = 'preview-item';
+                        previewGrid.appendChild(img);
+                    });
+                }
+            } catch (error) {
+                console.error("Error cargando:", error);
+            }
+        }
+    };
+
+    function actualizarLabelPrecio() {
+        const oferta = document.getElementById('campo-oferta').value;
+        const label = document.getElementById('label-precio');
+        if (oferta === "Alquiler") label.innerText = "Monto por mes";
+        else if (oferta === "Noche") label.innerText = "Monto por noche";
+        else if (oferta === "Venta") label.innerText = "Precio total de venta";
+        else label.innerText = "";
+    }
+
+    function formatearPrecio(input) {
+        let valor = input.value.replace(/\D/g, "");
+        if (valor !== "") valor = new Intl.NumberFormat('es-CO').format(valor);
+        input.value = valor;
+    }
+
+    document.getElementById('input-fotos').addEventListener('change', function(e) {
+        const previewGrid = document.getElementById('preview-grid');
+        fotosBase64 = [];
+        previewGrid.innerHTML = "";
+
+        Array.from(e.target.files).forEach(file => {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                fotosBase64.push(event.target.result); 
+                const img = document.createElement('img');
+                img.src = event.target.result;
+                img.className = 'preview-item';
+                previewGrid.appendChild(img);
+            }
+            reader.readAsDataURL(file);
+        });
+    });
+
+    document.getElementById('form-inmueble').onsubmit = async function(e) {
+        e.preventDefault();
+        
+        const precioLimpio = document.getElementById('campo-precio').value.replace(/\./g, "");
+
+        // Mantengo EXACTAMENTE tu estructura original de publicacionDTO
+        const publicacionDTO = {
+            titulo: document.getElementById('campo-titulo').value,
+            ciudad: document.getElementById('campo-ciudad').value,
+            ubicacion: document.getElementById('campo-ciudad').value,
+            zona: "General", 
+            precio: parseFloat(precioLimpio),
+            tipo: document.getElementById('campo-tipo').value,
+            descripcion: document.getElementById('campo-desc').value,
+            idUsuario: usuario.idUsuario, 
+            imagenes: fotosBase64,
+            habitaciones: 0, 
+            banos: 0,
+            parqueadero: false,
+            gym: false,
+            tipoPublicacion: document.getElementById('campo-oferta').value // Agregado para que no falte al guardar
+        };
+
+        if (esEdicion) publicacionDTO.idPublicacion = idEdicion;
+
+        try {
+            const url = esEdicion 
+                ? `http://localhost:8080/api/publicaciones/actualizar/${idEdicion}` 
+                : 'http://localhost:8080/api/publicaciones/crear-completa';
+            
+            const respuesta = await fetch(url, {
+                method: esEdicion ? 'PUT' : 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(publicacionDTO)
+            });
+
+            if (respuesta.ok) {
+                alert("¡Guardado con éxito!");
+                localStorage.removeItem("inmuebleAEditarId");
+                window.location.replace("inmuebles.html");
+            } else {
+                const errorTexto = await respuesta.text();
+                alert("Error: " + errorTexto);
+            }
+        } catch (error) {
+            alert("No se pudo conectar con el servidor.");
+        }
+    };
+</script>
+</body>
+</html>

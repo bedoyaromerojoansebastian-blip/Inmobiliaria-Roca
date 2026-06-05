@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Inmueble - La Roca</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        header { background-color: #1a4d2e; padding: 0 5%; display: flex; justify-content: space-between; align-items: center; height: 80px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-logo { height: 80px; cursor: pointer; }
+        header nav { display: flex; gap: 25px; }
+        header nav a { color: white; text-decoration: none; font-size: 16px; font-weight: 500; transition: 0.3s; }
+        header nav a:hover { color: #28a745; }
+        .btn-sesion { background-color: white; color: #1a4d2e; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        body { background-color: #f4f7f5; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        .detalle-container { max-width: 1200px; margin: 30px auto; display: grid; grid-template-columns: 2fr 1fr; gap: 30px; padding: 0 5%; }
+        .detalle-principal { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); padding-bottom: 30px; }
+        
+        .galeria-visor { position: relative; height: 480px; background-color: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        #img-det { width: 100%; height: 100%; object-fit: contain; transition: 0.5s ease-in-out; }
+        
+        .btn-fav { position: absolute; top: 20px; right: 20px; background: white; border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #ccc; transition: 0.3s; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .btn-fav.active { color: #e74c3c; }
+
+        .nav-fotos { position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between; padding: 0 15px; box-sizing: border-box; transform: translateY(-50%); pointer-events: none; }
+        .btn-nav { background: rgba(255,255,255,0.2); color: white; border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; pointer-events: auto; font-size: 18px; transition: 0.3s; }
+        .btn-nav:hover { background: rgba(255,255,255,0.8); color: #1a4d2e; }
+
+        .info-cuerpo { padding: 30px; }
+        .info-cuerpo h2 { margin: 0; font-size: 32px; color: #1a4d2e; }
+        .precio-tag { font-size: 28px; font-weight: bold; color: #28a745; margin: 15px 0; }
+        .specs-grid { display: flex; gap: 20px; padding: 20px 0; margin: 20px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+        .spec-box { text-align: center; flex: 1; }
+        .spec-box i { color: #1a4d2e; font-size: 24px; margin-bottom: 8px; display: block; }
+        .descripcion-texto { line-height: 1.6; color: #555; margin-bottom: 30px; }
+        .area-botones-pro { display: flex; gap: 15px; }
+        .btn-accion { flex: 1; padding: 15px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-interesa { background: #1a4d2e; color: white; transition: 0.3s; }
+        .btn-edit-pro { background: #eee; color: #333; }
+
+        .detalle-relacionados { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); height: fit-content; }
+        .detalle-relacionados h3 { color: #1a4d2e; margin-bottom: 20px; border-bottom: 2px solid #f4f7f5; padding-bottom: 10px; }
+        
+        .card-relacionado { background: #fff; border: 1px solid #eee; border-radius: 15px; overflow: hidden; margin-bottom: 20px; cursor: pointer; transition: 0.3s; }
+        .card-relacionado:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .card-relacionado img { width: 100%; height: 160px; object-fit: cover; }
+        .card-relacionado-info { padding: 15px; }
+        .card-relacionado-info h4 { margin: 0; font-size: 16px; color: #333; }
+        .card-relacionado-info p { margin: 5px 0; font-size: 13px; color: #777; }
+        .card-relacionado-precio { color: #28a745; font-weight: bold; font-size: 17px; display: block; margin-top: 5px; }
+
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .modal-content { background: white; padding: 40px; border-radius: 20px; width: 90%; max-width: 450px; text-align: center; }
+        .modal-content input { width: 100%; padding: 15px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; }
+        .btn-solicitar { background: #1a4d2e; color: white; border: none; padding: 18px; width: 100%; border-radius: 12px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="Img/Logo.png" alt="Logo" class="nav-logo" onclick="window.location.href='inmuebles.html'">
+    <nav>
+        <a href="inmuebles.html">Casas</a>
+        <a href="#">Apartamentos</a>
+        <a href="#">Servicios</a>
+        <a href="agregar.html">Añadir inmueble</a>
+        <a href="#">Cuenta</a>
+    </nav>
+    <button class="btn-sesion" onclick="window.location.href='index.html'">Cerrar sesión</button>
+</header>
+
+<main class="detalle-container">
+    <section class="detalle-principal">
+        <div class="galeria-visor">
+            <button class="btn-fav" onclick="this.classList.toggle('active')">
+                <i class="fa-solid fa-heart"></i>
+            </button>
+            <img id="img-det" src="" alt="Cargando...">
+            <div class="nav-fotos" id="nav-fotos">
+                <button class="btn-nav" onclick="cambiarFoto(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="btn-nav" onclick="cambiarFoto(1)"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="info-cuerpo">
+            <h2 id="titulo-det">Cargando...</h2>
+            <p id="ubi-texto" style="color:#777; margin-top:5px;"><i class="fa-solid fa-location-dot"></i> </p>
+            <p class="precio-tag" id="precio-det"></p>
+            <div class="specs-grid">
+                <div class="spec-box"><i class="fa-solid fa-house"></i><span id="spec-tipo">Tipo</span></div>
+                <div class="spec-box"><i class="fa-solid fa-handshake"></i><span id="spec-oferta">Oferta</span></div>
+                <div class="spec-box"><i class="fa-solid fa-city"></i><span id="spec-ciudad">Ciudad</span></div>
+            </div>
+            <div class="descripcion-texto">
+                <h3 style="color:#1a4d2e; margin-bottom: 10px;">Descripción</h3>
+                <p id="desc-det"></p>
+            </div>
+            <div class="area-botones-pro">
+                <button class="btn-accion btn-interesa" onclick="abrirModal()">
+                    <i class="fa-regular fa-calendar-check"></i> ¡Me interesa! Agendar Cita
+                </button>
+                <button class="btn-accion btn-edit-pro" id="btn-editar">Editar inmueble</button>
+            </div>
+        </div>
+    </section>
+
+    <aside class="detalle-relacionados">
+        <h3>Relacionados</h3>
+        <div id="lista-relacionados">No hay otros inmuebles.</div>
+    </aside>
+</main>
+
+<div id="modalCita" class="modal-overlay">
+    <div class="modal-content">
+        <h3 id="modal-titulo">Cita para:</h3>
+        <form id="formCita">
+            <input type="text" placeholder="Tu nombre" required>
+            <input type="text" placeholder="Teléfono" required>
+            <input type="email" placeholder="Tu correo" required>
+            <button type="submit" class="btn-solicitar">Solicitar Cita</button>
+        </form>
+        <span style="margin-top:15px; cursor:pointer; display:inline-block; color:#888;" onclick="cerrarModal()">Cerrar</span>
+    </div>
+</div>
+
+<script>
+let fotos = [];
+let fotoActual = 0;
+
+function cambiarFoto(dir) {
+    if (fotos.length <= 1) return;
+    fotoActual += dir;
+    if (fotoActual < 0) fotoActual = fotos.length - 1;
+    if (fotoActual >= fotos.length) fotoActual = 0;
+    document.getElementById("img-det").src = fotos[fotoActual];
+}
+
+function abrirModal() {
+    document.getElementById("modal-titulo").innerText = "Cita para: " + document.getElementById("titulo-det").innerText;
+    document.getElementById("modalCita").style.display = "flex";
+}
+
+function cerrarModal() {
+    document.getElementById("modalCita").style.display = "none";
+}
+
+async function cargarRelacionados(idActual) {
+    try {
+        const respuesta = await fetch('http://localhost:8080/api/publicaciones/activas');
+        const todas = await respuesta.json();
+        const filtradas = todas.filter(p => (p.idPublicacion || p.id) != idActual).slice(0, 3);
+
+        const listaCont = document.getElementById("lista-relacionados");
+        if (filtradas.length > 0) {
+            listaCont.innerHTML = ""; 
+            filtradas.forEach(rel => {
+                const imgThumb = (rel.propiedad && rel.propiedad.imagenes && rel.propiedad.imagenes.length > 0) 
+                                 ? rel.propiedad.imagenes[0].urlImagen 
+                                 : "Img/Logo.png";
+                
+                const card = document.createElement("div");
+                card.className = "card-relacionado";
+                card.onclick = () => {
+                    localStorage.setItem("inmuebleSeleccionadoId", rel.idPublicacion || rel.id);
+                    window.location.reload();
+                };
+
+                card.innerHTML = `
+                    <img src="${imgThumb}" onerror="this.src='Img/Logo.png'">
+                    <div class="card-relacionado-info">
+                        <h4>${rel.propiedad.titulo}</h4>
+                        <p><i class="fa-solid fa-location-dot"></i> ${rel.propiedad.ciudad}</p>
+                        <span class="card-relacionado-precio">$${Number(rel.propiedad.precio).toLocaleString("es-CO")}</span>
+                    </div>
+                `;
+                listaCont.appendChild(card);
+            });
+        }
+    } catch (e) {
+        console.error("Error cargando relacionados:", e);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+    // Usamos el ID guardado en el paso anterior
+    const idPublicacion = localStorage.getItem("inmuebleSeleccionadoId");
+    if (!idPublicacion) { window.location.href = "inmuebles.html"; return; }
+
+    try {
+        const respuesta = await fetch(`http://localhost:8080/api/publicaciones/${idPublicacion}`);
+        const pub = await respuesta.json();
+
+        if (pub && pub.propiedad) {
+            fotos = (pub.propiedad.imagenes && pub.propiedad.imagenes.length > 0) 
+                    ? pub.propiedad.imagenes.map(img => img.urlImagen) 
+                    : ["Img/Logo.png"];
+            
+            document.getElementById("img-det").src = fotos[0];
+
+            if (fotos.length <= 1) {
+                document.getElementById("nav-fotos").style.display = "none";
+            }
+
+            document.getElementById("titulo-det").innerText = pub.propiedad.titulo;
+            document.getElementById("precio-det").innerText = "$" + Number(pub.propiedad.precio).toLocaleString("es-CO");
+            document.getElementById("ubi-texto").innerHTML = `<i class="fa-solid fa-location-dot"></i> ${pub.propiedad.ciudad}`;
+            document.getElementById("desc-det").innerText = pub.descripcion;
+            document.getElementById("spec-tipo").innerText = pub.propiedad.tipo;
+            document.getElementById("spec-oferta").innerText = pub.tipoPublicacion || "No especificado";
+            document.getElementById("spec-ciudad").innerText = pub.propiedad.ciudad;
+
+            // BOTÓN EDITAR: Guarda el ID y manda a agregar.html
+            document.getElementById("btn-editar").onclick = () => {
+                localStorage.setItem("inmuebleAEditarId", idPublicacion); 
+                window.location.href = "agregar.html";
+            };
+
+            cargarRelacionados(idPublicacion);
+        }
+    } catch (e) { console.error(e); }
+});
+</script>
+</body>
+</html>

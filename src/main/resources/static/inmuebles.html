@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inmuebles - La Roca</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* TU CSS ORIGINAL - MANTENIDO */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; box-sizing: border-box; background-color: #f4f7f5; }
+        header { background-color: #1a4d2e; padding: 0 5%; display: flex; justify-content: space-between; align-items: center; height: 80px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-logo { height: 100px; width: auto; object-fit: contain; cursor: pointer; display: block; }
+        header nav { display: flex; gap: 30px; align-items: center; }
+        header nav a { color: white; text-decoration: none; font-size: 17px; font-weight: 500; }
+        header nav a:hover, header nav a.active { text-decoration: underline; text-underline-offset: 8px; }
+        .btn-sesion { background-color: white; color: #1a4d2e; border: none; padding: 10px 22px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .main-layout { display: flex; gap: 25px; padding: 30px 5%; min-height: calc(100vh - 120px); }
+        .sidebar-filters { width: 320px; background: white; padding: 25px; border-radius: 15px; height: fit-content; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: sticky; top: 100px; }
+        .sidebar-filters h3 { color: #1a4d2e; font-size: 15px; margin: 20px 0 10px 0; border-bottom: 1px solid #eee; padding-bottom: 5px; text-transform: uppercase; }
+        .filter-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag { padding: 8px 12px; border: 1px solid #ddd; border-radius: 8px; background: white; cursor: pointer; font-size: 13px; transition: 0.2s; }
+        .tag.active { background: #1a4d2e; color: white; border-color: #1a4d2e; }
+        .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .spec-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #555; cursor: pointer; }
+        .btn-aplicar { width: 100%; background: #1a4d2e; color: white; padding: 14px; border: none; border-radius: 10px; margin-top: 25px; cursor: pointer; font-weight: bold; }
+        .content { flex: 1; }
+        .grid-inmuebles { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 25px; }
+
+        /* ESTILOS DE LA CARD CON FLECHAS */
+        .card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.07); position: relative; transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card-img-container { position: relative; height: 200px; width: 100%; background: #000; }
+        .card-img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Flechas */
+        .arrow {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8); border: none; border-radius: 50%;
+            width: 32px; height: 32px; cursor: pointer; display: flex;
+            align-items: center; justify-content: center; z-index: 10;
+            color: #1a4d2e; opacity: 0; transition: 0.3s;
+        }
+        .card:hover .arrow { opacity: 1; }
+        .arrow-left { left: 10px; }
+        .arrow-right { right: 10px; }
+
+        /* Corazón */
+        .btn-fav {
+            position: absolute; top: 12px; right: 12px; background: white; border: none;
+            border-radius: 50%; width: 35px; height: 35px; cursor: pointer; color: #ddd;
+            z-index: 11; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center;
+        }
+        .btn-fav.active { color: #e74c3c; }
+
+        .card-info { padding: 15px; cursor: pointer; }
+        .card-titulo { margin: 5px 0; font-size: 17px; color: #333; }
+        .card-loc { color: #777; font-size: 13px; margin-bottom: 10px; }
+        .card-precio { font-weight: bold; color: #1a4d2e; font-size: 18px; margin: 0; }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="Img/Logo.png" alt="Logo" class="nav-logo" onclick="window.location.href='inmuebles.html'">
+    <nav>
+        <a href="inmuebles.html" class="active">Casas</a>
+        <a href="#">Apartamentos</a>
+        <a href="#">Vacacional</a>
+        <a href="agregar.html" id="link-agregar" style="display: none;">Añadir inmueble</a>
+    </nav>
+    <button class="btn-sesion" onclick="window.location.href='index.html'">Cerrar sesión</button>
+</header>
+
+<div class="main-layout">
+    <aside class="sidebar-filters">
+        <h3>Ubicación</h3>
+        <input type="text" id="filtro-ciudad" placeholder="Busca por ciudad..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 15px; box-sizing: border-box;">
+
+        <h3>Zona</h3>
+        <div class="filter-tags" id="contenedor-zona">
+            <button class="tag active" data-valor="Todas" onclick="seleccionarTag(this, 'zona')">Todas</button>
+            <button class="tag" data-valor="Norte" onclick="seleccionarTag(this, 'zona')">Norte</button>
+            <button class="tag" data-valor="Sur" onclick="seleccionarTag(this, 'zona')">Sur</button>
+            <button class="tag" data-valor="Oriente" onclick="seleccionarTag(this, 'zona')">Oriente</button>
+            <button class="tag" data-valor="Occidente" onclick="seleccionarTag(this, 'zona')">Occidente</button>
+        </div>
+
+        <h3>Tipo de propiedad</h3>
+        <div class="filter-tags" id="contenedor-tipo">
+            <button class="tag active" data-valor="Todos" onclick="seleccionarTag(this, 'tipo')">Todos</button>
+            <button class="tag" data-valor="Casa" onclick="seleccionarTag(this, 'tipo')">Casa</button>
+            <button class="tag" data-valor="Apartamento" onclick="seleccionarTag(this, 'tipo')">Apartamento</button>
+            <button class="tag" data-valor="Habitacion" onclick="seleccionarTag(this, 'tipo')">Habitación</button>
+            <button class="tag" data-valor="Finca" onclick="seleccionarTag(this, 'tipo')">Finca</button>
+            <button class="tag" data-valor="Vacacional" onclick="seleccionarTag(this, 'tipo')">Vacacional</button>
+        </div>
+
+        <h3>Tipo de contrato</h3>
+        <div class="filter-tags" id="contenedor-contrato">
+            <button class="tag active" data-valor="Todos" onclick="seleccionarTag(this, 'contrato')">Todos</button>
+            <button class="tag" data-valor="Venta" onclick="seleccionarTag(this, 'contrato')">Venta</button>
+            <button class="tag" data-valor="Alquiler (Mes)" onclick="seleccionarTag(this, 'contrato')">Alquiler (Mes)</button>
+            <button class="tag" data-valor="Por Noche" onclick="seleccionarTag(this, 'contrato')">Por Noche</button>
+        </div>
+
+        <h3>Presupuesto Máximo</h3>
+        <input type="number" id="filtro-precio" placeholder="Precio máximo..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-top: 10px; box-sizing: border-box;">
+
+        <button class="btn-aplicar" onclick="aplicarFiltros()">Aplicar Filtros</button>
+    </aside>
+
+    <section class="content">
+        <h1 style="color: #1a4d2e; font-size: 28px; margin-bottom: 20px;">Propiedades Disponibles</h1>
+        <div id="contenedor-inmuebles" class="grid-inmuebles"></div>
+    </section>
+</div>
+
+<script>
+    let db = []; 
+
+    async function cargarDatosDesdeJava() {
+        try {
+            const respuesta = await fetch('http://localhost:8080/api/publicaciones/activas');
+            if (!respuesta.ok) throw new Error("Error server");
+            const publicaciones = await respuesta.json();
+
+            db = publicaciones.map(pub => {
+                // Capturamos el contrato buscando en todas las propiedades posibles que suele enviar Java
+                let contratoDB = pub.tipoPublicacion || 
+                                 (pub.propiedad ? pub.propiedad.tipoContrato : null) || 
+                                 pub.tipo || 
+                                 "Venta";
+
+                return {
+                    id: pub.idPublicacion || pub.id, 
+                    titulo: pub.propiedad ? pub.propiedad.titulo : "Sin título",
+                    precio: pub.propiedad ? pub.propiedad.precio : 0,
+                    ciudad: pub.propiedad ? pub.propiedad.ciudad : "N/A",
+                    tipo: pub.propiedad ? pub.propiedad.tipo : "Otro",
+                    contrato: contratoDB, 
+                    imagenes: (pub.propiedad && pub.propiedad.imagenes && pub.propiedad.imagenes.length > 0) 
+                              ? pub.propiedad.imagenes.map(img => img.urlImagen) 
+                              : ["Img/Logo.png"],
+                    fotoActual: 0 
+                };
+            });
+            render(db);
+        } catch (error) {
+            console.error("Fallo al cargar:", error);
+        }
+    }
+
+    function render(lista) {
+        const cont = document.getElementById("contenedor-inmuebles");
+        if (!cont) return;
+        cont.innerHTML = "";
+        
+        if (lista.length === 0) {
+            cont.innerHTML = "<p style='grid-column: 1/-1; text-align: center; color: #777;'>No se encontraron inmuebles con estos filtros.</p>";
+            return;
+        }
+
+        lista.forEach((inv) => {
+            const card = document.createElement("div");
+            card.className = "card";
+            const tieneVarias = inv.imagenes.length > 1;
+
+            card.innerHTML = `
+                <div class="card-img-container">
+                    <button class="btn-fav" onclick="toggleFav(event, this)">
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+                    ${tieneVarias ? `
+                        <button class="arrow arrow-left" onclick="cambiarFoto(event, ${inv.id}, -1)">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="arrow arrow-right" onclick="cambiarFoto(event, ${inv.id}, 1)">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    ` : ''}
+                    <img src="${inv.imagenes[inv.fotoActual]}" id="img-${inv.id}" onerror="this.src='Img/Logo.png'">
+                </div>
+                <div class="card-info" onclick="irDetalle(${inv.id})">
+                    <h3 class="card-titulo">${inv.titulo}</h3>
+                    <p class="card-loc">${inv.ciudad} | ${inv.tipo} | <b>${inv.contrato}</b></p>
+                    <p class="card-precio">$${Number(inv.precio).toLocaleString("es-CO")}</p>
+                </div>`;
+            cont.appendChild(card);
+        });
+    }
+
+    // ESTA ES LA FUNCIÓN QUE CORRIGE EL FILTRO
+    function aplicarFiltros() {
+        const ciudadBuscada = document.getElementById("filtro-ciudad").value.toLowerCase().trim();
+        const precioMax = parseFloat(document.getElementById("filtro-precio").value) || Infinity;
+        
+        const tipoActivo = document.querySelector("#contenedor-tipo .tag.active").getAttribute("data-valor");
+        const contratoActivo = document.querySelector("#contenedor-contrato .tag.active").getAttribute("data-valor");
+
+        const filtrados = db.filter(item => {
+            const coincideCiudad = item.ciudad.toLowerCase().includes(ciudadBuscada);
+            const coincidePrecio = item.precio <= precioMax;
+            
+            // Filtro de tipo
+            const coincideTipo = (tipoActivo === "Todos") || (item.tipo === tipoActivo);
+            
+            // Filtro de contrato MEJORADO:
+            // Usamos .includes para que "Alquiler (Mes)" coincida con "Alquiler"
+            const valorItem = item.contrato.toLowerCase();
+            const valorFiltro = contratoActivo.toLowerCase();
+
+            const coincideContrato = (contratoActivo === "Todos") || 
+                                    (valorItem.includes(valorFiltro)) || 
+                                    (valorFiltro.includes(valorItem));
+
+            return coincideCiudad && coincidePrecio && coincideTipo && coincideContrato;
+        });
+
+        render(filtrados);
+    }
+
+    // --- El resto de tus funciones se mantienen igual ---
+    function seleccionarTag(btn, categoria) {
+        const parent = btn.parentElement;
+        parent.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        aplicarFiltros(); 
+    }
+
+    function cambiarFoto(e, idInmueble, direccion) {
+        e.stopPropagation();
+        const item = db.find(i => i.id === idInmueble);
+        if (item) {
+            item.fotoActual += direccion;
+            if (item.fotoActual < 0) item.fotoActual = item.imagenes.length - 1;
+            if (item.fotoActual >= item.imagenes.length) item.fotoActual = 0;
+            document.getElementById(`img-${idInmueble}`).src = item.imagenes[item.fotoActual];
+        }
+    }
+
+    function toggleFav(e, btn) {
+        e.stopPropagation();
+        btn.classList.toggle('active');
+    }
+
+    function irDetalle(id) {
+        localStorage.setItem("inmuebleSeleccionadoId", id);
+        window.location.href = "detalle.html";
+    }
+
+    window.onload = () => {
+        const usuarioLogueado = JSON.parse(localStorage.getItem("usuario"));
+        if (usuarioLogueado) {
+            const elTipo = (usuarioLogueado.tipoUsuario || "").toString().toUpperCase();
+            const linkAgregar = document.getElementById("link-agregar");
+            if (elTipo.includes("PROPIETARIO") || elTipo.includes("INMOBILIARIA")) {
+                if (linkAgregar) linkAgregar.style.display = "inline-block";
+            }
+        }
+        cargarDatosDesdeJava();
+    };
+</script>
+</body>
+</html>

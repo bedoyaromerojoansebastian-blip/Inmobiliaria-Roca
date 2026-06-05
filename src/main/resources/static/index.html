@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inmobiliaria La Roca</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --verde: #1a4d2e; --blanco: #fff; }
+        body.inicio { 
+            margin: 0; font-family: "Poppins", sans-serif;
+            background: url('Img/fondo.png') center/cover no-repeat;
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+        }
+        .overlay { 
+            text-align: center; background: rgba(26, 77, 46, 0.9); 
+            padding: 40px; border-radius: 20px; color: white; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .logo { width: 350px; margin-bottom: 20px; }
+        .btn { 
+            display: inline-block; background: var(--blanco); color: var(--verde); 
+            padding: 12px 30px; margin-top: 15px; border-radius: 30px; 
+            text-decoration: none; font-weight: bold; transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); background: #eee; }
+    </style>
+</head>
+<body class="inicio">
+    <div class="overlay">
+        <img src="Img/Logo.png" alt="Logo Inmobiliaria La Roca" class="logo">
+        <h1>Bienvenidos a Inmobiliaria La Roca</h1>
+        <a href="login.html" class="btn">Iniciar sesión</a>
+    </div>
+
+    <script>
+        // Al llegar al inicio, nos aseguramos de limpiar la sesión antigua
+        // Esto evita que queden datos de un usuario anterior si no cerró sesión bien
+        localStorage.removeItem("usuario");
+        localStorage.removeItem("inmuebleSeleccionado");
+    </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - La Roca</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --verde: #1a4d2e; --blanco: #fff; }
+        
+        /* Ajuste universal para que nada se salga de su sitio */
+        * {
+            box-sizing: border-box;
+        }
+
+        body { 
+            margin: 0; font-family: "Poppins", sans-serif;
+            background: url('Img/fondo.png') center/cover no-repeat fixed;
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+        }
+        
+        .login-card { 
+            background: rgba(26, 77, 46, 0.95); padding: 40px; 
+            border-radius: 20px; color: white; width: 350px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4); text-align: center;
+        }
+        
+        .logo-login { width: 180px; margin-bottom: 20px; }
+        
+        input { 
+            width: 100%; padding: 12px; margin: 10px 0; 
+            border-radius: 8px; border: none; outline: none; font-size: 14px;
+            /* Esto hace que el padding no estire la casilla */
+            box-sizing: border-box; 
+        }
+        
+        .btn-login { 
+            width: 100%; padding: 12px; background: var(--blanco); 
+            color: var(--verde); border: none; border-radius: 8px; 
+            font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px;
+        }
+        
+        .btn-login:hover { background: #e0e0e0; transform: scale(1.02); }
+        .links { margin-top: 15px; font-size: 13px; }
+        .links a { color: #8eb486; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <img src="Img/Logo.png" alt="Inmobiliaria La Roca" class="logo-login">
+        <h2>Iniciar Sesión</h2>
+        
+        <form id="formLogin">
+            <input type="email" id="txtCorreo" placeholder="Correo electrónico" required>
+            <input type="password" id="txtPass" placeholder="Contraseña" required>
+            <button type="submit" class="btn-login">Ingresar</button>
+        </form>
+
+        <div class="links">
+            ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById('formLogin').addEventListener('submit', async (e) => {
+        e.preventDefault(); 
+
+        const correo = document.getElementById('txtCorreo').value;
+        const contrasena = document.getElementById('txtPass').value;
+
+        try {
+            const respuesta = await fetch('http://localhost:8080/api/usuarios/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ correo: correo, contrasena: contrasena })
+            });
+
+            if (respuesta.ok) {
+                const usuario = await respuesta.json();
+                
+                // --- LAS LÍNEAS MÁGICAS ---
+                // Guardamos al usuario completo para que 'inmuebles.html' sepa su ROL
+                localStorage.setItem('usuario', JSON.stringify(usuario)); 
+                // También guardamos el correo por si lo usas en otro lado
+                localStorage.setItem('nombreUsuario', usuario.correo); 
+                
+                window.location.href = 'inmuebles.html';
+            } else {
+                alert("Correo o contraseña incorrectos. Intenta de nuevo.");
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            alert("No se pudo conectar con el servidor. ¿Olvidaste encender Spring Boot en Eclipse?");
+        }
+    });
+</script>
+</body>
+</html>

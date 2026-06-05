@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - La Roca</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --verde: #1a4d2e; --blanco: #fff; }
+        body { 
+            margin: 0; font-family: "Poppins", sans-serif;
+            background: url('Img/fondo.png') center/cover no-repeat fixed;
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+        }
+        .register-card { 
+            background: rgba(255, 255, 255, 0.95); padding: 40px; 
+            border-radius: 20px; color: var(--verde); width: 380px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3); text-align: center;
+        }
+        .logo-reg { width: 150px; margin-bottom: 10px; filter: brightness(0.5); }
+        input { 
+            width: 100%; padding: 12px; margin: 8px 0; 
+            border-radius: 8px; border: 1px solid #ddd; outline: none; box-sizing: border-box;
+        }
+        .btn-reg { 
+            width: 100%; padding: 12px; background: var(--verde); 
+            color: white; border: none; border-radius: 8px; 
+            font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 15px;
+        }
+        .btn-reg:hover { background: #11331e; }
+        .back-link { display: block; margin-top: 15px; color: #666; text-decoration: none; font-size: 14px; }
+    </style>
+<style>
+    /* Estilo adicional para el select */
+    select {
+        width: 100%; padding: 12px; margin: 8px 0;
+        border-radius: 8px; border: 1px solid #ddd;
+        outline: none; box-sizing: border-box;
+        background-color: white; color: #666;
+        cursor: pointer;
+    }
+</style>
+
+<body>
+    <div class="register-card">
+        <img src="Img/Logo.png" alt="Logo" class="logo-reg">
+        <h2 style="margin-bottom: 20px;">Crea tu cuenta</h2>
+        <form onsubmit="registrarUsuario(event)">
+            <input type="text" id="nombre" placeholder="Nombre completo" required>
+            <input type="email" id="correo" placeholder="Correo electrónico" required>
+            
+            <!-- CAMPO DE ROL AÑADIDO -->
+            <select id="tipo_usuario" required>
+                <option value="" disabled selected>¿Qué tipo de usuario eres?</option>
+                <option value="CLIENTE">Cliente (Quiero buscar)</option>
+                <option value="PROPIETARIO">Propietario (Quiero vender/arrendar mi casa)</option>
+                <option value="INMOBILIARIA">Inmobiliaria (Agencia)</option>
+            </select>
+
+            <input type="password" id="pass" placeholder="Contraseña" required>
+            <input type="password" id="confirmPass" placeholder="Confirmar contraseña" required>
+            <button type="submit" class="btn-reg">Registrarme</button>
+        </form>
+        <a href="login.html" class="back-link">¿Ya tienes cuenta? Inicia sesión</a>
+    </div>
+
+<script>
+    async function registrarUsuario(event) {
+        event.preventDefault();
+
+        const pass = document.getElementById('pass').value;
+        const confirmPass = document.getElementById('confirmPass').value;
+
+        if (pass !== confirmPass) {
+            alert("Las contraseñas no coinciden.");
+            return;
+        }
+
+        const datos = {
+            nombre: document.getElementById('nombre').value,
+            correo: document.getElementById('correo').value,
+            tipo: document.getElementById('tipo_usuario').value,
+            pass: pass
+        };
+
+        try {
+            const respuesta = await fetch('http://localhost:8080/api/usuarios/registro', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(datos)
+            });
+
+            if (respuesta.ok) {
+                alert('¡Registro exitoso! Ya puedes iniciar sesión.');
+                window.location.href = 'login.html';
+            } else {
+                alert('Error en el registro. Intenta con otro correo.');
+            }
+        } catch (error) {
+            alert("Error: Revisa que Spring Boot esté encendido.");
+        }
+    }
+</script>
+</body>
