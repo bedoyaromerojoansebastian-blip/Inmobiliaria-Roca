@@ -19,7 +19,6 @@ public class ImagenPropiedadController {
         return imagenPropiedadService.guardar(imagen);
     }
 
-    // Endpoint para obtener la galería de una propiedad: GET /api/imagenes-propiedad/propiedad/5
     @GetMapping("/propiedad/{idPropiedad}")
     public List<ImagenPropiedad> listarPorPropiedad(@PathVariable Integer idPropiedad) {
         return imagenPropiedadService.listarPorPropiedad(idPropiedad);

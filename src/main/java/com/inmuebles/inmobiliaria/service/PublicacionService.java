@@ -102,4 +102,11 @@ public class PublicacionService {
     public List<Publicacion> listarActivas() { return publicacionRepository.findByEstado("Activo"); }
     public List<Publicacion> listarPorUsuario(Integer id) { return publicacionRepository.findByUsuario_IdUsuario(id); }
     public Publicacion buscarPorId(Integer id) { return publicacionRepository.findById(id).orElse(null); }
+    
+    @Transactional
+    public void eliminar(Integer id) {
+        Publicacion pub = publicacionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Publicación no encontrada"));
+        pub.setEstado("Inactivo");
+        publicacionRepository.save(pub); }
 }

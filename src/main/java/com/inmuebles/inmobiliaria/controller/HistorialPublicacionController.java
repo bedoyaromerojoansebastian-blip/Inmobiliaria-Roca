@@ -30,7 +30,6 @@ public class HistorialPublicacionController {
         return historialService.buscarPorId(id);
     }
 
-    // Nuevo: Ver qué propiedades ha visitado un cliente (Ej: /api/historialpublicaciones/cliente/1)
     @GetMapping("/cliente/{idCliente}")
     public List<HistorialPublicacion> listarPorCliente(@PathVariable Integer idCliente) {
         return historialService.buscarPorCliente(idCliente);

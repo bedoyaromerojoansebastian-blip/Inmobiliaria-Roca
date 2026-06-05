@@ -27,7 +27,6 @@ public class PropietarioService {
         return propietarioRepository.findById(id).orElse(null);
     }
 
-    // Nuevo: Útil para cargar el "Dashboard" del propietario al loguearse
     public Propietario buscarPorUsuario(Integer idUsuario) {
         return propietarioRepository.findByUsuario_IdUsuario(idUsuario).orElse(null);
     }

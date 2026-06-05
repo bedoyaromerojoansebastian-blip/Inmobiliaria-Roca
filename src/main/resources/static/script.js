@@ -5,9 +5,8 @@ let fZona = "Todas";
 
 // 2. Control de Acceso y Carga Inicial
 window.onload = () => {
-    // Limpiamos rastro de ediciones anteriores para evitar conflictos
     localStorage.removeItem("inmuebleSeleccionado");
-    localStorage.removeItem("inmuebleAEditarId"); // Limpiamos también el de edición
+    localStorage.removeItem("inmuebleAEditarId"); 
 
     const usuarioLogueado = JSON.parse(localStorage.getItem("usuario"));
 
@@ -21,8 +20,6 @@ window.onload = () => {
     } else {
         window.location.href = 'index.html';
     }
-
-    // Aquí podrías hacer un fetch a tu API si ya no quieres usar solo el localStorage
     renderizarTarjetas(db);
 };
 
@@ -43,7 +40,6 @@ function renderizarTarjetas(lista) {
         const card = document.createElement("div");
         card.className = "card";
         
-        // Ajuste clave: Usamos inv.id si existe (del backend) o el index
         const idParaDetalle = inv.idPublicacion || inv.id || index;
 
         card.innerHTML = `
@@ -95,7 +91,6 @@ function toggleFav(btn) {
     btn.classList.toggle('active');
 }
 
-// CORRECCIÓN AQUÍ: Ahora guarda el ID exacto que espera detalle.html
 function verDetalle(id) {
     localStorage.setItem("inmuebleSeleccionadoId", id);
     window.location.href = "detalle.html";

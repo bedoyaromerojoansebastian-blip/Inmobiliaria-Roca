@@ -29,7 +29,6 @@ public class Publicacion {
     @Column(name = "Descripcion", nullable = false, columnDefinition = "TEXT")
     private String descripcion;
 
-    // --- ESTO ES LO QUE FALTABA PARA EL CONTRATO ---
     @Column(name = "Tipo_Publicacion")
     private String tipoPublicacion;
 

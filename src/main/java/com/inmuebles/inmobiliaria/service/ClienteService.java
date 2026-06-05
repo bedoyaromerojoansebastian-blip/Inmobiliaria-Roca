@@ -27,7 +27,6 @@ public class ClienteService {
         return clienteRepository.findById(id).orElse(null);
     }
 
-    // Nuevo: Útil para cargar el perfil del cliente tras el login
     public Cliente buscarPorUsuario(Integer idUsuario) {
         return clienteRepository.findByUsuario_IdUsuario(idUsuario).orElse(null);
     }

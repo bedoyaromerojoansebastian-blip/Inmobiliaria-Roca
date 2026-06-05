@@ -27,7 +27,6 @@ public class PropiedadService {
         return propiedadRepository.findById(id).orElse(null);
     }
 
-    // Métodos nuevos para los filtros de búsqueda
     public List<Propiedad> buscarPorCiudad(String ciudad) {
         return propiedadRepository.findByCiudad(ciudad);
     }

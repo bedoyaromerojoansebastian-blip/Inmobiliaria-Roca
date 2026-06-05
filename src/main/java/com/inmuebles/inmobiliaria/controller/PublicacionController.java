@@ -37,7 +37,6 @@ public class PublicacionController {
         return publicacionService.buscarPorId(id);
     }
 
-    // --- ESTE ES EL MÉTODO QUE FALTABA PARA QUE FUNCIONE EL FORMULARIO DE EDICIÓN ---
     @PutMapping("/actualizar/{id}")
     public Publicacion actualizar(@PathVariable Integer id, @RequestBody PublicacionDTO dto) {
         return publicacionService.actualizarPublicacion(id, dto);

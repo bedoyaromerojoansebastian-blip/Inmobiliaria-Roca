@@ -43,7 +43,6 @@ public class Propiedad {
     @Column(name = "Gym")
     private Boolean gym;
 
-    // --- AQUÍ AÑADIMOS EL CAMPO DESCRIPCIÓN PARA QUE NO DE ERROR ---
     @Column(name = "Descripcion", columnDefinition = "TEXT")
     private String descripcion;
 
@@ -111,8 +110,6 @@ public class Propiedad {
     public void setInmobiliaria(Inmobiliaria inmobiliaria) { this.inmobiliaria = inmobiliaria; }
     public List<ImagenPropiedad> getImagenes() { return imagenes; }
     public void setImagenes(List<ImagenPropiedad> imagenes) { this.imagenes = imagenes; }
-
-    // --- GETTER Y SETTER REAL DE DESCRIPCIÓN (REEMPLAZA LOS VACÍOS) ---
     public String getDescripcion() { return descripcion; }
     public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
 }

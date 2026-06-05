@@ -30,7 +30,6 @@ public class CompraController {
         return compraService.buscarPorId(id);
     }
 
-    // Nuevo: Endpoint para ver las compras de un cliente (Ej: /api/compras/cliente/5)
     @GetMapping("/cliente/{idCliente}")
     public List<Compra> listarPorCliente(@PathVariable Integer idCliente) {
         return compraService.buscarPorCliente(idCliente);

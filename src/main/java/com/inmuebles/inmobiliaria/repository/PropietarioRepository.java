@@ -8,6 +8,5 @@ import java.util.Optional;
 @Repository
 public interface PropietarioRepository extends JpaRepository<Propietario, Integer> {
     
-    // Permite obtener los datos personales del propietario mediante su ID de Usuario
     Optional<Propietario> findByUsuario_IdUsuario(Integer idUsuario);
 }

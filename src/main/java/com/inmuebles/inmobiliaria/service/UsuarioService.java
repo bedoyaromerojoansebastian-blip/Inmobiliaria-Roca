@@ -14,12 +14,10 @@ public class UsuarioService {
         this.usuarioRepository = usuarioRepository;
     }
 
-    // Usado por el Registro
     public Usuario guardar(Usuario usuario) {
         return usuarioRepository.save(usuario);
     }
 
-    // Usado por el Login
     public Usuario autenticar(String correo, String contrasena) {
         return usuarioRepository.findByCorreo(correo)
                 .filter(u -> u.getContrasena().equals(contrasena))

@@ -27,12 +27,10 @@ public class Usuario {
     @OneToMany(mappedBy = "usuario")
     private List<Inmobiliaria> inmobiliarias;
 
-    // Agregado: Relación con Propietario para que no se pierda la conexión
     @JsonIgnore
     @OneToMany(mappedBy = "usuario")
     private List<Propietario> propietarios;
 
-    // Agregado: Relación con Cliente
     @JsonIgnore
     @OneToMany(mappedBy = "usuario")
     private List<Cliente> clientes;
@@ -43,7 +41,7 @@ public class Usuario {
 
     public Usuario() {}
 
-    // Getters y setters originales
+    // Getters y setters 
     public Integer getIdUsuario() { return idUsuario; }
     public void setIdUsuario(Integer idUsuario) { this.idUsuario = idUsuario; }
     public String getCorreo() { return correo; }
@@ -56,7 +54,6 @@ public class Usuario {
     public List<Inmobiliaria> getInmobiliarias() { return inmobiliarias; }
     public void setInmobiliarias(List<Inmobiliaria> inmobiliarias) { this.inmobiliarias = inmobiliarias; }
 
-    // Nuevos getters y setters para mantener la integridad
     public List<Propietario> getPropietarios() { return propietarios; }
     public void setPropietarios(List<Propietario> propietarios) { this.propietarios = propietarios; }
 

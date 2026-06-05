@@ -19,7 +19,7 @@ public class ImagenPropiedadService {
     }
 
     public List<ImagenPropiedad> listarPorPropiedad(Integer idPropiedad) {
-        // Usamos el nuevo método del repositorio que no falla
+
         return imagenPropiedadRepository.findByPropiedad_Id(idPropiedad);
     }
 

@@ -27,7 +27,6 @@ public class InmobiliariaService {
         return inmobiliariaRepository.findById(id).orElse(null);
     }
 
-    // Nuevo: Para recuperar el perfil de inmobiliaria tras el login del usuario
     public Inmobiliaria buscarPorUsuario(Integer idUsuario) {
         return inmobiliariaRepository.findByUsuario_IdUsuario(idUsuario).orElse(null);
     }

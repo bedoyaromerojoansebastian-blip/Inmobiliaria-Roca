@@ -27,7 +27,6 @@ public class HistorialPublicacionService {
         return historialRepository.findById(id).orElse(null);
     }
 
-    // Nuevo: Buscar historial por cliente
     public List<HistorialPublicacion> buscarPorCliente(Integer idCliente) {
         return historialRepository.findByCliente_IdClienteOrderByFechaInteraccionDesc(idCliente);
     }

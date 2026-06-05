@@ -34,7 +34,7 @@ public class UsuarioController {
 
     @PostMapping("/registro")
     public ResponseEntity<?> registrar(@RequestBody Map<String, String> datos) {
-        // 1. Crear Usuario
+        // Crear Usuario
         Usuario u = new Usuario();
         u.setCorreo(datos.get("correo"));
         u.setContrasena(datos.get("pass"));
@@ -42,7 +42,7 @@ public class UsuarioController {
         u.setTipoUsuario(Usuario.TipoUsuario.valueOf(tipo.charAt(0) + tipo.substring(1).toLowerCase()));
         Usuario guardado = usuarioService.guardar(u);
 
-        // 2. Crear Perfil vinculado
+        // Crear Perfil vinculado
         if (tipo.equals("CLIENTE")) {
             Cliente c = new Cliente();
             c.setNombre(datos.get("nombre"));

@@ -12,7 +12,6 @@ public class PropietarioController {
 
     private final PropietarioService propietarioService;
 
-    // Usamos el constructor para la inyección (más limpio y seguro)
     public PropietarioController(PropietarioService propietarioService) {
         this.propietarioService = propietarioService;
     }
@@ -32,7 +31,7 @@ public class PropietarioController {
         return propietarioService.buscarPorId(id);
     }
 
-    // Fundamental: Permite cargar el perfil cuando el Propietario inicia sesión
+    // Permite cargar el perfil cuando el Propietario inicia sesión
     @GetMapping("/usuario/{idUsuario}")
     public Propietario obtenerPorUsuario(@PathVariable Integer idUsuario) {
         return propietarioService.buscarPorUsuario(idUsuario);

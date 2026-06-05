@@ -10,7 +10,6 @@ import java.util.List;
 @Repository
 public interface ImagenPropiedadRepository extends JpaRepository<ImagenPropiedad, Integer> {
     
-    // Este método busca automáticamente en la relación 'propiedad' usando el campo 'id'
     List<ImagenPropiedad> findByPropiedad_Id(Integer id);
 
 	void deleteByPropiedad(Propiedad propiedad);

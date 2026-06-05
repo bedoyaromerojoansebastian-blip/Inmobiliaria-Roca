@@ -10,6 +10,5 @@ public interface PublicacionRepository extends JpaRepository<Publicacion, Intege
     
     List<Publicacion> findByEstado(String estado);
 
-    // Debe coincidir exactamente con el campo 'idUsuario' de tu entidad Usuario
     List<Publicacion> findByUsuario_IdUsuario(Integer idUsuario);
 }
